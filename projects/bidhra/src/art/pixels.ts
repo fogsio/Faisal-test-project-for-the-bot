@@ -50,6 +50,8 @@ export function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * Math.max(0, Math.min(1, t));
 }
 
+
+
 export function rect(g: G, x: number, y: number, w: number, h: number, color: string): void {
   g.fillStyle = color;
   g.fillRect(Math.round(x), Math.round(y), Math.max(0, Math.round(w)), Math.max(0, Math.round(h)));
@@ -85,3 +87,5 @@ export function hline(g: G, x0: number, x1: number, y: number, color: string): v
 export function vline(g: G, x: number, y0: number, y1: number, color: string): void {
   rect(g, x, Math.min(y0, y1), 1, Math.abs(y1 - y0) + 1, color);
 }
+
+/** Simple deterministic hash for decorative dots. */

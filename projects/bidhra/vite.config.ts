@@ -13,6 +13,22 @@ export default defineConfig({
     target: 'es2020',
     assetsInlineLimit: 0,
     cssCodeSplit: false,
+    rollupOptions: {
+      output: {
+        // Small, readable chunks instead of one big bundle: rules, game
+        // content, art, audio and the UI shell each get their own file.
+        advancedChunks: {
+          groups: [
+            { name: 'content', test: /[\\/]src[\\/]rules[\\/]content\.ts$/ },
+            { name: 'rules', test: /[\\/]src[\\/]rules[\\/]/ },
+            { name: 'plants', test: /[\\/]src[\\/]art[\\/]plants\.ts$/ },
+            { name: 'art', test: /[\\/]src[\\/]art[\\/]/ },
+            { name: 'audio', test: /[\\/]src[\\/]audio\.ts$/ },
+            { name: 'ui', test: /[\\/]src[\\/]ui[\\/]/ },
+          ],
+        },
+      },
+    },
   },
   server: { host: true, port: 5173 },
   preview: { host: true, port: 4173 },

@@ -115,7 +115,7 @@ function drawIcon(maskable) {
   fillRect(15, 14, 2, 7, rgb('#2f7a38'));
   fillRect(16, 14, 1, 7, rgb('#3f8f3a'));
   fillEllipse(12, 13.6, 3, 1.8, rgb('#5cc44a'));
-  fillEllipse(12.6, 13, 2, 1, rgb('#5cc44a'));
+  fillEllipse(12.6, 13, 2, 1, rgb('#8fe05c'));
   fillEllipse(19.4, 12.4, 3.2, 1.9, rgb('#5cc44a'));
   fillEllipse(19, 11.8, 2.1, 1.1, rgb('#9be86a'));
   fillRect(15, 11, 2, 3, rgb('#4fa33c'));
