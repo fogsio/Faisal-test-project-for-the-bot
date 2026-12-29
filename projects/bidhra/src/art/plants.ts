@@ -377,3 +377,6 @@ export const SHAPE_DRAW: Record<Species['shape'], (p: PlantDraw) => void> = {
   palm: drawPalm,
   tree: drawTree,
 };
+
+// ---------------------------------------------------------------------------
+// Plots and plants
