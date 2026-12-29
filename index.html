@@ -37,11 +37,13 @@
     text-decoration: none;
     transition: background 0.2s, border-color 0.2s, transform 0.15s;
   }
+  a.card + a.card { margin-top: 12px; }
   a.card:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 213, 138, 0.55); }
   a.card:active { transform: scale(0.985); }
   a.card:focus-visible { outline: 2px solid #ffd58a; outline-offset: 3px; }
   .mark { width: 46px; height: 46px; flex: none; border-radius: 14px; background: linear-gradient(135deg, #ffd58a, #ff8f76 55%, #8f8bff); display: grid; place-items: center; }
   .mark svg { width: 30px; height: 30px; display: block; }
+  .mark.garden { background: linear-gradient(135deg, #9be36b, #3f9a4a 60%, #6b4a2e); }
   .name { display: block; font-size: 20px; font-weight: 800; color: #fff3df; line-height: 1.2; }
   .sub { display: block; margin-top: 4px; font-size: 12px; color: #b7aed6; line-height: 1.5; }
   .go { margin-inline-start: auto; font-size: 12px; font-weight: 700; color: #ffd58a; white-space: nowrap; }
@@ -66,6 +68,24 @@
     <span>
       <span class="name">صدى</span>
       <span class="sub">لعبة إيقاع صغيرة · Sada, a little musical grid toy</span>
+    </span>
+    <span class="go" lang="en">Play →</span>
+  </a>
+
+  <a class="card" href="projects/bidhra/">
+    <span class="mark garden" aria-hidden="true">
+      <svg viewBox="0 0 48 48" focusable="false">
+        <path d="M24 31V19" stroke="#143018" stroke-width="4" stroke-linecap="round"/>
+        <path d="M24 22c-7 0-11-4-11-10 7 0 11 4 11 10z" fill="#143018"/>
+        <path d="M24 20c6 0 10-4 10-9-6 0-10 3-10 9z" fill="#143018" opacity="0.8"/>
+        <ellipse cx="24" cy="35" rx="15" ry="5" fill="#143018" opacity="0.55"/>
+        <circle cx="17" cy="34" r="2" fill="#ffd58a"/>
+        <circle cx="31" cy="36" r="1.6" fill="#ffd58a"/>
+      </svg>
+    </span>
+    <span>
+      <span class="name">بذرة</span>
+      <span class="sub">لعبة حديقة عائمة · Bidhra, a calm idle garden game</span>
     </span>
     <span class="go" lang="en">Play →</span>
   </a>
