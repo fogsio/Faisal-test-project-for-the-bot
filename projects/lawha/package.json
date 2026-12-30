@@ -1,0 +1,25 @@
+{
+  "name": "lawha",
+  "version": "1.0.0",
+  "private": true,
+  "description": "لوحة — توليد الصور من النص في المتصفح (Lawha: Arabic-first text-to-image web app)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/clean.mjs && vite build",
+    "serve": "node scripts/serve.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "LIVE_TESTS=1 vitest run tests/live.test.ts",
+    "test:e2e": "playwright test",
+    "test:e2e:live": "LIVE_TESTS=1 playwright test e2e/lawha.live.spec.ts",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24.0.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

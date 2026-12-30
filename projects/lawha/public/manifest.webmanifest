@@ -1,0 +1,16 @@
+{
+  "name": "لوحة — توليد الصور من النص",
+  "short_name": "لوحة",
+  "description": "حوّل كلماتك إلى صورة. تطبيق عربي مجاني لتوليد الصور، بدون تسجيل دخول.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0919",
+  "theme_color": "#0b0919",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
