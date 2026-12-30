@@ -1,0 +1,18 @@
+{
+  "name": "hasad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "حصاد — تنزيل الصور من الصفحات المفتوحة (Hasad image downloader: MV3 extension + fallback page)",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "node --check extension/background.js && node --check extension/panel.js && node --check extension/content/scan-page.js && node --check downloader/downloader.js && node --check downloader/bookmarklet.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "vitest": "^5.1.2"
+  }
+}
