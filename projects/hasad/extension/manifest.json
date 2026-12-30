@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "حصاد — Hasad",
+  "short_name": "حصاد",
+  "version": "1.0.0",
+  "description": "نزّل الصور من الصفحات المفتوحة في متصفحك: فحص الصفحة، تصفية الصور، ثم تنزيلها فرادى أو كملف ZIP. لا تُرسل بياناتك إلى أي خادم.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "حصاد — تنزيل الصور من هذه الصفحة",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage",
+    "sidePanel"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data: blob: http: https:"
+  }
+}
