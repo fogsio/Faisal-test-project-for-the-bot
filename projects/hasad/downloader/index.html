@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2a1f">
+  <title>حصاد — تنزيل الصور من الصفحات المفتوحة</title>
+  <meta name="description" content="حصاد: إضافة متصفح وصفحة مساعدة لتنزيل الصور من الصفحات العامة. كل شيء يعمل داخل متصفحك.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230f2a1f'/%3E%3Ccircle cx='24' cy='18' r='9' fill='%23f6c453'/%3E%3Cpath d='M8 35c6-5 11-8 16-8s10 3 16 8' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="downloader.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <circle cx="24" cy="18" r="10" fill="#f6c453"/>
+            <path d="M6 36c7-6 12-9 18-9s11 3 18 9" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M14 41c4-4 7-6 10-6s6 2 10 6" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <h1>حصاد</h1>
+          <p class="tagline">نزّل الصور من الصفحات التي تفتحها في متصفحك — بسرعة، وبخصوصية كاملة.</p>
+        </div>
+      </div>
+      <nav class="hero-nav" aria-label="روابط">
+        <a href="../">الوثائق</a>
+        <a href="https://github.com/fogsio/Faisal-test-project-for-the-bot/blob/main/projects/hasad/README.md#التثبيت" rel="noopener">تثبيت الإضافة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="callout main-note" role="note">
+      <strong>أفضل طريقة: إضافة «حصاد» للمتصفح.</strong>
+      <span>هذه الصفحة أداة مساعدة تعمل داخل المتصفح فقط، ولذلك لا تستطيع قراءة صفحات المواقع الأخرى إلا إذا سمحت بذلك. الإضافة تعمل على أي صفحة تفتحها دون تسجيل دخول، وتنزّل الصور فرادى أو كملف ZIP. <a href="../">خطوات التثبيت</a></span>
+    </div>
+
+    <section class="card" aria-labelledby="direct-title">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">١</span>
+        <div>
+          <h2 id="direct-title">رابط صورة مباشر</h2>
+          <p>الصق رابط صورة ينتهي مثل ‎.jpg‎ أو ‎.png‎ أو ‎.webp‎ لعرضها وتنزيلها.</p>
+        </div>
+      </div>
+      <form id="direct-form" class="form-row" novalidate>
+        <input id="direct-url" type="url" dir="ltr" placeholder="https://example.com/photo.jpg" autocomplete="off" spellcheck="false" aria-label="رابط الصورة">
+        <button id="btn-direct" class="btn primary" type="submit">اعرض الصورة</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="page-title">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">٢</span>
+        <div>
+          <h2 id="page-title">رابط صفحة عامة</h2>
+          <p>الصق رابط صفحة ويب عامة (لا تحتاج تسجيل دخول) ليحاول حصاد قراءة صورها من كود الصفحة.</p>
+        </div>
+      </div>
+      <form id="page-form" class="form-row" novalidate>
+        <input id="page-url" type="url" dir="ltr" placeholder="https://example.com/gallery" autocomplete="off" spellcheck="false" aria-label="رابط الصفحة">
+        <button id="btn-scan-page" class="btn primary" type="submit">افحص الصفحة</button>
+      </form>
+      <label class="check proxy-toggle">
+        <input id="use-proxy" type="checkbox">
+        <span>استخدم وسيط CORS عام (اختياري)</span>
+      </label>
+      <div id="proxy-row" class="proxy-row" hidden>
+        <label class="field">
+          <span>عنوان الوسيط (يُضاف قبله الرابط مشفّراً)</span>
+          <input id="proxy-prefix" class="mono" type="url" dir="ltr" value="https://api.allorigins.win/raw?url=" spellcheck="false">
+        </label>
+        <p class="hint">وسيط CORS خدمة عامة من طرف ثالث: يرى الرابط الذي تُدخله وقد يتعطل في أي وقت. استخدمه للصفحات العامة فقط، أو ضع عنوان وسيط تثق به. الافتراضي أن كل شيء يعمل دون أي وسيط.</p>
+      </div>
+      <div id="page-msg" class="notice" role="status" hidden></div>
+      <p class="hint honest">
+        بصراحة: الصفحة العادية في المتصفح تمنع قراءة صفحات المواقع الأخرى (حماية CORS)، لذلك سيفشل الفحص المباشر في كثير من المواقع — وسنخبرك بذلك بوضوح. كذلك نقرأ كود HTML فقط، فالصور التي يحمّلها الموقع بجافاسكربت قد لا تظهر. لهذا صُنعت الإضافة وزر الحفظ أدناه.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="bm-title">
+      <div class="card-head">
+        <span class="num" aria-hidden="true">٣</span>
+        <div>
+          <h2 id="bm-title">زر الحفظ (Bookmarklet)</h2>
+          <p>زر صغير يعمل على الصفحة التي تشاهدها الآن: اضغطه فتظهر صور الصفحة مع زر تنزيل لكل صورة. لا يحتاج تثبيت إضافة.</p>
+        </div>
+      </div>
+      <div class="bm-actions">
+        <a id="bm-link" class="btn gold" href="#" draggable="true">اسحبني إلى شريط الإشارات ★</a>
+        <button id="bm-copy" class="btn secondary" type="button">انسخ الكود</button>
+        <span id="bm-copy-msg" class="bm-msg" role="status"></span>
+      </div>
+      <label class="field bm-field">
+        <span>أو انسخ الكود وأنشئ إشارة مرجعية يدوياً (الصق الكود في خانة «الرابط»)</span>
+        <textarea id="bm-code" class="mono" dir="ltr" rows="3" readonly spellcheck="false"></textarea>
+      </label>
+      <p class="hint honest">
+        إن لم يعمل السحب: أنشئ إشارة مرجعية جديدة، واسمها «حصاد»، والصق الكود في خانة الرابط. بعض المواقع تمنع الأكواد المضمّنة عبر سياسة الأمان (CSP) فلن يعمل الزر عليها. على الهاتف: بعض المتصفحات تسمح بإشارة مرجعية بكود جافاسكربت، وكثير منها لا يسمح.
+      </p>
+    </section>
+
+    <section id="results-section" class="results" aria-labelledby="results-title" hidden>
+      <div class="results-head">
+        <h2 id="results-title">النتائج</h2>
+        <div class="results-tools">
+          <input id="q" class="search" type="search" placeholder="ابحث في الأسماء والروابط…" autocomplete="off" aria-label="بحث">
+          <label class="check"><input id="hide-tiny" type="checkbox" checked><span>إخفاء الأيقونات الصغيرة</span></label>
+        </div>
+        <span id="stat" class="stat" role="status"></span>
+      </div>
+      <div id="results-grid" class="grid" aria-live="polite"></div>
+      <div id="results-empty" class="empty" hidden></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>حصاد لا يرسل الصور أو بيانات الصفحة إلى أي خادم. التنزيل يجري بين متصفحك والموقع صاحب الصورة.</p>
+      <p class="small">نزّل الصور التي يحق لك استخدامها، واحترم حقوق أصحاب المواقع.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="downloader.js"></script>
+</body>
+</html>
