@@ -18,7 +18,12 @@ export default defineConfig({
         // Split the pure logic from the UI controller so the published files
         // stay small and cacheable.
         manualChunks(id: string) {
-          if (id.includes('/src/lib/')) return 'lib';
+          if (id.includes('/src/lib/providers')) return 'lib-providers';
+          if (id.includes('/src/lib/translate')) return 'lib-translate';
+          if (id.includes('/src/lib/history')) return 'lib-history';
+          if (id.includes('/src/lib/')) return 'lib-core';
+          if (id.includes('/src/ui/gallery')) return 'ui-gallery';
+          if (id.includes('/src/ui/compose')) return 'ui-compose';
           if (id.includes('/src/ui/')) return 'ui';
           return undefined;
         },
