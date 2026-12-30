@@ -13,5 +13,16 @@ export default defineConfig({
     assetsDir: 'assets',
     target: 'es2020',
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        // Split the pure logic from the UI controller so the published files
+        // stay small and cacheable.
+        manualChunks(id: string) {
+          if (id.includes('/src/lib/')) return 'lib';
+          if (id.includes('/src/ui/')) return 'ui';
+          return undefined;
+        },
+      },
+    },
   },
 });
