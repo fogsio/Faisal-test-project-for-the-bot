@@ -10,10 +10,16 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <meta name="mobile-web-app-capable" content="yes">
-  <script type="module" crossorigin src="./assets/index-CSjjriPC.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/lib-BtPYQgd_.js">
-  <link rel="modulepreload" crossorigin href="./assets/ui-y6rF2VLF.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-WAxmE4Cm.css">
+  <link rel="stylesheet" href="./theme-1.css">
+  <link rel="stylesheet" href="./theme-2.css">
+  <script type="module" crossorigin src="./assets/index-Bf5O9EkV.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/lib-core-oyrXt0F2.js">
+  <link rel="modulepreload" crossorigin href="./assets/lib-providers-4td01Bjk.js">
+  <link rel="modulepreload" crossorigin href="./assets/lib-translate-B-cp5Tv0.js">
+  <link rel="modulepreload" crossorigin href="./assets/ui-lfabtLJD.js">
+  <link rel="modulepreload" crossorigin href="./assets/ui-compose-BpcKyah7.js">
+  <link rel="modulepreload" crossorigin href="./assets/lib-history-Do5_AUvI.js">
+  <link rel="modulepreload" crossorigin href="./assets/ui-gallery-DB_dnUjF.js">
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -62,3 +68,167 @@
           <label for="prompt-en">النص الإنجليزي الذي سيُرسل</label>
           <span class="field-hint">عدّله بحرية</span>
         </div>
+        <textarea id="prompt-en" rows="3" dir="ltr" lang="en" placeholder="The English prompt that will be sent to the image service" autocomplete="off" spellcheck="false"></textarea>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <details class="fold" id="negative-fold">
+        <summary>
+          <span>كلمات يجب تجنّبها (اختياري)</span>
+          <span class="chev" data-icon="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
+          <label class="visually-hidden" for="negative">كلمات يجب تجنّبها</label>
+          <input id="negative" type="text" dir="ltr" lang="en" placeholder="blurry, text, watermark, extra fingers" autocomplete="off" spellcheck="false">
+          <p class="field-hint">تُرسل إلى Pollinations فقط، ومحرّك Hugging Face يتجاهلها.</p>
+        </div>
+      </details>
+
+      <div class="settings">
+        <fieldset class="setting setting-size">
+          <legend>المقاس</legend>
+          <div class="preset-grid" id="size-presets" role="radiogroup" aria-label="المقاس"></div>
+          <div class="custom-size" id="custom-size" hidden>
+            <label>العرض (بكسل)
+              <input id="custom-width" type="number" inputmode="numeric" min="256" max="2048" step="8" value="1024" dir="ltr">
+            </label>
+            <span class="times" aria-hidden="true">×</span>
+            <label>الارتفاع (بكسل)
+              <input id="custom-height" type="number" inputmode="numeric" min="256" max="2048" step="8" value="1024" dir="ltr">
+            </label>
+          </div>
+          <p class="field-hint">قد تصغّر الخدمة المجانية المقاس تلقائياً. يظهر المقاس الحقيقي على كل صورة.</p>
+        </fieldset>
+
+        <div class="setting-stack">
+          <fieldset class="setting">
+            <legend>عدد الصور</legend>
+            <div class="segmented" id="count-group" role="radiogroup" aria-label="عدد الصور"></div>
+            <p class="field-hint">كل صورة ببذرة مختلفة: البذرة، ثم التي تليها.</p>
+          </fieldset>
+
+          <div class="setting">
+            <label for="engine">المحرّك</label>
+            <select id="engine"></select>
+            <p class="field-hint" id="engine-hint"></p>
+          </div>
+        </div>
+
+        <div class="setting setting-seed">
+          <label for="seed">البذرة</label>
+          <div class="seed-row">
+            <input id="seed" type="text" inputmode="numeric" pattern="[0-9]*" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="seed-hint">
+            <button type="button" id="seed-random" class="icon-btn" aria-label="بذرة عشوائية جديدة" title="بذرة عشوائية جديدة"><span data-icon="shuffle" aria-hidden="true"></span></button>
+            <button type="button" id="seed-lock" class="icon-btn lock" aria-pressed="false" aria-label="قفل البذرة" title="اضغط لقفل البذرة عند القيمة الحالية"><span data-icon="lock" aria-hidden="true"></span></button>
+          </div>
+          <p class="field-hint" id="seed-hint">البذرة تحدد الصورة. القفل يبقيها ثابتة بعد كل توليد، وفوقه تتغيّر تلقائياً.</p>
+        </div>
+      </div>
+
+      <details class="fold advanced" id="advanced">
+        <summary>
+          <span class="summary-text">متقدم (اختياري) — مفاتيحك الخاصة <span id="keys-badge" class="mini-badge" hidden>مفتاح محفوظ</span></span>
+          <span class="chev" data-icon="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="fold-body">
+          <p class="field-hint">بدون مفاتيح يعمل التطبيق كاملاً بالخدمات المجانية. المفتاح يبقى في متصفحك (localStorage) ويُرسل فقط إلى الخدمة صاحبة المفتاح، ويُجرَّب قبل الخدمات المجانية.</p>
+          <label for="hf-token">رمز Hugging Face (اختياري)</label>
+          <input id="hf-token" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="hf_...">
+          <label for="poll-key">مفتاح Pollinations (اختياري)</label>
+          <input id="poll-key" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="sk_...">
+          <div class="key-actions">
+            <button type="button" id="keys-save" class="btn btn-soft btn-small">حفظ المفاتيح</button>
+            <button type="button" id="keys-clear" class="btn btn-ghost btn-small">مسح المفاتيح</button>
+            <span id="keys-status" class="inline-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </details>
+
+      <div class="generate-row">
+        <button type="button" id="generate-btn" class="btn btn-primary">
+          <span class="btn-icon" data-icon="sparkles" aria-hidden="true"></span>
+          <span id="generate-btn-label">ولّد الصورة</span>
+        </button>
+      </div>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+    </section>
+
+    <section id="status-panel" class="status-panel" aria-live="polite" data-tone="loading" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <div class="status-text">
+        <p id="status-main" class="status-main">جاري التوليد…</p>
+        <p id="status-sub" class="status-sub">قد يستغرق التوليد من 10 إلى 60 ثانية على الخدمات المجانية.</p>
+      </div>
+      <button type="button" id="cancel-btn" class="btn btn-ghost btn-small">إلغاء</button>
+    </section>
+
+    <section id="error-panel" class="error-panel" role="alert" hidden>
+      <div class="error-head">
+        <span class="error-icon" data-icon="alert" aria-hidden="true"></span>
+        <h2 id="error-title">تعذّر توليد الصورة</h2>
+      </div>
+      <p id="error-message"></p>
+      <ul id="error-details"></ul>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="gallery-title">
+      <div class="gallery-head">
+        <h2 id="gallery-title">المعرض <span id="gallery-count" class="count-pill">0</span></h2>
+        <button type="button" id="clear-all" class="btn btn-ghost btn-small" hidden>حذف الكل</button>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <svg viewBox="0 0 120 96" aria-hidden="true" focusable="false">
+          <rect x="14" y="16" width="82" height="64" rx="12" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="38" cy="38" r="8" fill="currentColor" opacity="0.55"/>
+          <path d="M24 68l20-20 14 14 10-10 20 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M101 10l2.6 6.4L110 19l-6.4 2.6L101 28l-2.6-6.4L92 19l6.4-2.6z" fill="#ffd58a"/>
+          <path d="M104 58l1.7 4.3 4.3 1.7-4.3 1.7L104 70l-1.7-4.3L98 64l4.3-1.7z" fill="#ff8f76"/>
+        </svg>
+        <p class="empty-title">لا توجد صور بعد</p>
+        <p class="muted">اكتب وصفاً واضغط «ولّد الصورة» لتظهر صورتك هنا.</p>
+      </div>
+
+      <div id="gallery" class="gallery" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>لوحة تطبيق مجاني يعمل في متصفحك. الصور تُولَّد عبر خدمات مجانية من طرف ثالث (Pollinations وHugging Face)، وقد تكون بطيئة أو مزدحمة. تُحفظ صورك في هذا الجهاز فقط.</p>
+  </footer>
+
+  <div id="lightbox" class="modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-prompt" hidden>
+    <div class="modal-backdrop" data-close="lightbox"></div>
+    <div class="modal-card lightbox-card">
+      <button type="button" class="modal-close icon-btn" id="lightbox-close" aria-label="إغلاق العرض"><span data-icon="close" aria-hidden="true"></span></button>
+      <img id="lightbox-img" alt="" dir="ltr">
+      <div class="lightbox-info">
+        <p id="lightbox-prompt" class="lightbox-prompt" dir="auto"></p>
+        <p id="lightbox-original" class="lightbox-original" dir="auto" hidden></p>
+        <p id="lightbox-meta" class="card-meta"></p>
+        <div class="lightbox-actions">
+          <button type="button" id="lightbox-download" class="btn btn-primary btn-small">
+            <span class="btn-icon" data-icon="download" aria-hidden="true"></span>
+            <span>تنزيل PNG</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirm" class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text" hidden>
+    <div class="modal-backdrop" data-close="confirm"></div>
+    <div class="modal-card confirm-card">
+      <h2 id="confirm-title">حذف كل الصور؟</h2>
+      <p id="confirm-text">سيُحذف سجل المعرض كله من هذا الجهاز، ولا يمكن التراجع.</p>
+      <div class="confirm-actions">
+        <button type="button" id="confirm-yes" class="btn btn-danger">نعم، احذف الكل</button>
+        <button type="button" id="confirm-no" class="btn btn-ghost">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+</body>
+</html>
