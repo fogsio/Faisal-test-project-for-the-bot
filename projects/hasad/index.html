@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2a1f">
+  <title>حصاد — الوثائق</title>
+  <meta name="description" content="حصاد: إضافة متصفح لتنزيل الصور من أي صفحة مفتوحة. الوثائق وخطوات التثبيت.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230f2a1f'/%3E%3Ccircle cx='24' cy='18' r='9' fill='%23f6c453'/%3E%3Cpath d='M8 35c6-5 11-8 16-8s10 3 16 8' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="downloader/downloader.css">
+  <style>
+    .docs h2 { font-size: 19px; margin: 0 0 6px; color: var(--green-800); }
+    .docs ol, .docs ul { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 5px; }
+    .docs li { font-size: 14px; line-height: 1.75; }
+    .docs code { font-family: var(--mono); direction: ltr; display: inline-block; background: var(--green-050); color: var(--green-800); border-radius: 5px; padding: 0 5px; font-size: 12.5px; }
+    .docs p { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.8; }
+    .feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .feat div { background: #fbf7ec; border: 1px solid #f0e6cf; border-radius: 12px; padding: 10px 12px; }
+    .feat strong { display: block; font-size: 14px; color: var(--green-800); margin-bottom: 2px; }
+    .feat span { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <circle cx="24" cy="18" r="10" fill="#f6c453"/>
+            <path d="M6 36c7-6 12-9 18-9s11 3 18 9" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M14 41c4-4 7-6 10-6s6 2 10 6" fill="none" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <h1>حصاد</h1>
+          <p class="tagline">إضافة متصفح لتنزيل الصور من أي صفحة تفتحها دون تسجيل دخول — مع صفحة احتياطية وزر حفظ.</p>
+        </div>
+      </div>
+      <nav class="hero-nav" aria-label="روابط">
+        <a href="downloader/">جرّب الأداة</a>
+        <a href="https://github.com/fogsio/Faisal-test-project-for-the-bot/tree/main/projects/hasad" rel="noopener">ملفات المشروع</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap docs">
+    <div class="callout main-note" role="note">
+      <strong>كل شيء يعمل داخل متصفحك.</strong>
+      <span>لا يوجد خادم لحصاد، ولا تُرسل الصور أو بيانات الصفحة إلى أي طرف ثالث. تنزيل الصور يجري مباشرة بين متصفحك والموقع صاحب الصورة.</span>
+    </div>
+
+    <section class="card">
+      <h2>ما هو حصاد؟</h2>
+      <p>يفحص حصاد الصفحة المفتوحة بحثاً عن الصور في <code>&lt;img&gt;</code> و<code>srcset</code> و<code>&lt;picture&gt;</code> وخصائص التحميل الكسول وخلفيات CSS و<code>og:image</code> و<code>twitter:image</code> و<code>&lt;image&gt;</code> في SVG، ثم يعرضها بمعاينة حقيقية ومقاسها الفعلي ونوعها ورابطها الأصلي. تُصفّى الصور وتُنزَّل فرادى أو كملف ZIP واحد، مع إعادة المحاولة للصور الفاشلة.</p>
+      <div class="feat">
+        <div><strong>فحص شامل</strong><span>صور الصفحة الحية، بما فيها خلفيات CSS المحسوبة، مع أكبر مقاس من srcset.</span></div>
+        <div><strong>فلاتر دقيقة</strong><span>أقل عرض وارتفاع، نوع الملف، «الكبيرة فقط»، بحث نصي، وإخفاء الأيقونات الصغيرة افتراضياً.</span></div>
+        <div><strong>تنزيل مرن</strong><span>محدد أو الكل، فردي أو ZIP، مجلد فرعي باسم الموقع، ونمط اسم قابل للتخصيص.</span></div>
+        <div><strong>خصوصية</strong><span>جلب الصور بلا كوكيز وبلا Referer، ولا كود بعيد ولا خادم وسيط.</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>تثبيت الإضافة</h2>
+      <ol>
+        <li>نزّل المشروع وافتح المجلد <code>projects/hasad/extension/</code>.</li>
+        <li>افتح <code>chrome://extensions</code> (وفي Edge: <code>edge://extensions</code>).</li>
+        <li>شغّل «وضع المطوّر» (Developer mode).</li>
+        <li>اضغط «تحميل غير محزوم» (Load unpacked) واختر المجلد <code>projects/hasad/extension/</code>.</li>
+        <li>افتح صفحة ويب عادية واضغط أيقونة حصاد.</li>
+      </ol>
+      <p class="hint">الإضافة تحتاج Chromium 116 أو أحدث، ولا تعمل على متصفحات الهاتف. عند أول تنزيل سيطلب المتصفح إذن الوصول إلى المواقع (صلاحية اختيارية).</p>
+    </section>
+
+    <section class="card">
+      <h2>الصفحة الاحتياطية وزر الحفظ</h2>
+      <p>الصفحة الاحتياطية تعمل داخل المتصفح فقط؛ تقرأ رابط صورة مباشر، أو تحاول قراءة صفحة عامة (وقد يمنعها الموقع بحماية CORS فنخبرك بذلك بوضوح؛ ويمكنك تفعيل وسيط CORS عام بنفسك). وفيها زر حفظ (Bookmarklet) تسحبه إلى شريط الإشارات فيعرض صور الصفحة التي تشاهدها مع أزرار تنزيل.</p>
+      <div class="cta">
+        <a class="btn primary" href="downloader/">افتح الصفحة الاحتياطية</a>
+        <a class="btn secondary" href="https://github.com/fogsio/Faisal-test-project-for-the-bot/blob/main/projects/hasad/README.md" rel="noopener">الوثائق الكاملة (README)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>روابط سريعة</h2>
+      <ul>
+        <li><a href="downloader/">الصفحة الاحتياطية وزر الحفظ</a></li>
+        <li><a href="https://github.com/fogsio/Faisal-test-project-for-the-bot/blob/main/projects/hasad/README.md" rel="noopener">دليل الاستخدام والتثبيت والاختبارات</a></li>
+        <li><a href="https://github.com/fogsio/Faisal-test-project-for-the-bot/tree/main/projects/hasad/extension" rel="noopener">مجلد الإضافة (للتحميل غير المحزوم)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>نزّل الصور التي يحق لك استخدامها، واحترم حقوق أصحاب المواقع.</p>
+    </div>
+  </footer>
+</body>
+</html>
